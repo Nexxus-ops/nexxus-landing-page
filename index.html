@@ -39,6 +39,7 @@
         <div id="navigation" class="navigation">
             <a href="#features" data-i18n="features">Features</a>
             <a href="#workflow" data-i18n="workflow">How it works</a>
+            <a href="#product-video" data-i18n="productNav">Video</a>
             <a href="#plans" data-i18n="plans">Plans</a>
             <a href="#contact" data-i18n="contact">Contact</a>
 
@@ -208,6 +209,41 @@
                     </p>
                 </article>
             </div>
+        </div>
+    </section>
+
+    <section class="container section product-media" id="product-video">
+        <h2 data-i18n="productVideo">About the Product</h2>
+        <p data-i18n="productVideoText">Follow a purchase from warehouse receiving through sale, receipt and dispatch in CeTe.</p>
+        <a class="product-cover" id="product-cover" href="https://youtu.be/V49TZ5P5Rsk">
+            <img src="assets/workspace.png" alt="" loading="lazy">
+            <span data-i18n="playProduct">Play the product video</span>
+        </a>
+        <template id="product-player-template">
+            <iframe
+                class="product-player"
+                src="https://www.youtube-nocookie.com/embed/V49TZ5P5Rsk?autoplay=1"
+                title="CeTe — About the Product"
+                tabindex="0"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+            ></iframe>
+        </template>
+        <a class="text-link video-link" href="https://youtu.be/V49TZ5P5Rsk" data-i18n="watchOnYouTube">Watch on YouTube</a>
+
+        <h3 data-i18n="testimonials">What participants said</h3>
+        <div class="audiences">
+            <article class="card">
+                <h4 data-i18n="ownerVoice">Business owner · Validation interview</h4>
+                <p data-i18n="ownerFeedback">The participant valued the registration flow and described what took time to learn.</p>
+                <a class="text-link video-link" href="https://youtu.be/V49TZ5P5Rsk?t=60" data-i18n="watchOwner">Watch the owner's testimonial at 1:00</a>
+            </article>
+            <article class="card">
+                <h4 data-i18n="operatorVoice">Warehouse operator · Validation interview</h4>
+                <p data-i18n="operatorFeedback">The participant valued seeing pending receipts and raised the effort of entering multiple products.</p>
+                <a class="text-link video-link" href="https://youtu.be/V49TZ5P5Rsk?t=85" data-i18n="watchOperator">Watch the operator's testimonial at 1:25</a>
+            </article>
         </div>
     </section>
 

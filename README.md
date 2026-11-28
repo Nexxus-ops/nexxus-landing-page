@@ -25,6 +25,7 @@ Esta es la página de presentación (Landing Page) oficial de **CeTe**, una plat
 * **Integración Directa con la SPA:** Los *Call-to-Actions* de registro e inicio de sesión enlazan al frontend transaccional publicado.
 * **Propuesta Comercial MYPE:** Presentación de una tarifa académica de **S/80 por empresa al mes**, alineada con el modelo del proyecto. El registro actual permite explorar el producto sin ejecutar cobros de suscripción.
 * **Vista Real del Producto:** Captura del dashboard obtenida durante la verificación de la aplicación con datos ficticios.
+* **About-the-Product y testimonios:** Video de la demostración con reproducción desde la landing y opiniones de validación de ambos segmentos enlazadas al minuto correspondiente.
 * **Footer Funcional:** Acceso a guía de uso, términos, privacidad y ética, con contenido disponible en ambos idiomas.
 
 ## Stack Tecnológico

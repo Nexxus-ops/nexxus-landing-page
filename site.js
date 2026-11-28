@@ -5,6 +5,18 @@ const dictionary = {
   language: "Language",
   features: "Features",
   workflow: "How it works",
+  productNav: "Video",
+  productVideo: "About the Product",
+  playProduct: "Play the product video",
+  productVideoText: "Follow a purchase from warehouse receiving through sale, receipt and dispatch in CeTe.",
+  watchOnYouTube: "Watch on YouTube",
+  testimonials: "What participants said",
+  ownerVoice: "Business owner · Validation interview",
+  ownerFeedback: "The participant valued the registration flow and described what took time to learn.",
+  watchOwner: "Watch the owner's testimonial at 1:00",
+  operatorVoice: "Warehouse operator · Validation interview",
+  operatorFeedback: "The participant valued seeing pending receipts and raised the effort of entering multiple products.",
+  watchOperator: "Watch the operator's testimonial at 1:25",
   plans: "Plans",
   contact: "Contact",
   login: "Sign in",
@@ -65,6 +77,18 @@ const dictionary = {
   language: "Idioma",
   features: "Funciones",
   workflow: "Cómo funciona",
+  productNav: "Video",
+  productVideo: "Sobre el producto",
+  playProduct: "Reproducir el video del producto",
+  productVideoText: "Sigue el flujo en CeTe desde la recepción de una compra hasta la venta, la boleta y el despacho.",
+  watchOnYouTube: "Ver en YouTube",
+  testimonials: "Opiniones de los participantes",
+  ownerVoice: "Dueña de negocio · Entrevista de validación",
+  ownerFeedback: "La participante valoró el registro y explicó qué le tomó tiempo aprender al inicio.",
+  watchOwner: "Ver el testimonio de la dueña en 1:00",
+  operatorVoice: "Operario de almacén · Entrevista de validación",
+  operatorFeedback: "El participante valoró poder ver las recepciones pendientes y señaló el esfuerzo de digitar varios productos.",
+  watchOperator: "Ver el testimonio del operario en 1:25",
   plans: "Planes",
   contact: "Contacto",
   login: "Ingresar",
@@ -167,6 +191,18 @@ selector?.addEventListener("change", () => {
 });
 
 setLanguage(remembered || "en_US");
+
+const productCover = document.querySelector("#product-cover");
+const productPlayer = document.querySelector("#product-player-template");
+if (productCover && productPlayer) {
+ productCover.addEventListener("click", (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const player = productPlayer.content.firstElementChild.cloneNode(true);
+  productCover.replaceWith(player);
+  player.focus();
+ });
+}
 
 const menu = document.querySelector(".menu-button");
 
