@@ -26,6 +26,7 @@ Esta es la página de presentación (Landing Page) oficial de **CeTe**, una plat
 * **Propuesta Comercial MYPE:** Presentación de una tarifa académica de **S/80 por empresa al mes**, alineada con el modelo del proyecto. El registro actual permite explorar el producto sin ejecutar cobros de suscripción.
 * **Vista Real del Producto:** Captura del dashboard obtenida durante la verificación de la aplicación con datos ficticios.
 * **About-the-Product y testimonios:** Video de la demostración con reproducción desde la landing y opiniones de validación de ambos segmentos enlazadas al minuto correspondiente.
+* **About-the-Team:** La sección bilingüe queda disponible al configurar en `index.html` el ID del video definitivo de YouTube en `#team-video[data-youtube-id]`. Comprueba el acceso y la reproducción antes de publicar el sitio. El reproductor se carga al pulsar el enlace y hay un vínculo directo a YouTube.
 * **Footer Funcional:** Acceso a guía de uso, términos, privacidad y ética, con contenido disponible en ambos idiomas.
 
 ## Stack Tecnológico
