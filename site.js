@@ -7,6 +7,9 @@ const dictionary = {
   workflow: "How it works",
   productNav: "Video",
   productVideo: "About the Product",
+  teamVideo: "About the Team",
+  teamVideoText: "Meet the Nexxus team and see how feedback shaped CeTe.",
+  playTeam: "Play the team video",
   playProduct: "Play the product video",
   productVideoText: "Follow a purchase from warehouse receiving through sale, receipt and dispatch in CeTe.",
   watchOnYouTube: "Watch on YouTube",
@@ -82,6 +85,9 @@ const dictionary = {
   playProduct: "Reproducir el video del producto",
   productVideoText: "Sigue el flujo en CeTe desde la recepción de una compra hasta la venta, la boleta y el despacho.",
   watchOnYouTube: "Ver en YouTube",
+  teamVideo: "Sobre el equipo",
+  teamVideoText: "Conoce al equipo Nexxus y cómo los comentarios de los usuarios ayudaron a mejorar CeTe.",
+  playTeam: "Reproducir el video del equipo",
   testimonials: "Opiniones de los participantes",
   ownerVoice: "Dueña de negocio · Entrevista de validación",
   ownerFeedback: "La participante valoró el registro y explicó qué le tomó tiempo aprender al inicio.",
@@ -169,6 +175,10 @@ function setLanguage(value) {
   }
  });
 
+ document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+  element.title = dictionary[language][element.dataset.i18nTitle];
+ });
+
  document.querySelectorAll("[data-locale]").forEach((element) => {
   element.hidden = element.dataset.locale !== language;
  });
@@ -205,6 +215,31 @@ if (productCover && productPlayer) {
 }
 
 const menu = document.querySelector(".menu-button");
+
+const teamVideo = document.querySelector("#team-video");
+const teamVideoId = teamVideo?.dataset.youtubeId;
+if (teamVideoId && /^[\w-]{11}$/.test(teamVideoId)) {
+ const teamPlay = teamVideo.querySelector("#team-video-play");
+ const teamLink = teamVideo.querySelector("#team-video-link");
+ teamLink.href = teamPlay.href = `https://youtu.be/${teamVideoId}`;
+ teamVideo.hidden = false;
+ teamPlay.addEventListener("click", (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const player = document.createElement("iframe");
+  player.className = "product-player";
+  player.title = teamVideo.querySelector("h2").textContent;
+  player.dataset.i18nTitle = "teamVideo";
+  player.src = `https://www.youtube-nocookie.com/embed/${teamVideoId}?autoplay=1`;
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.allow = "autoplay; encrypted-media; picture-in-picture";
+  player.allowFullscreen = true;
+  player.tabIndex = 0;
+  teamPlay.closest(".actions").before(player);
+  teamPlay.remove();
+  player.focus();
+ });
+}
 
 menu?.addEventListener("click", () => {
  const expanded = menu.getAttribute("aria-expanded") === "true";
